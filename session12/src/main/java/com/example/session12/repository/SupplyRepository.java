@@ -1,0 +1,16 @@
+package com.example.session12.repository;
+
+import com.example.session12.entity.Supply;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface SupplyRepository extends JpaRepository<Supply, Long> {
+
+    List<Supply> findByIsDeletedFalse();
+
+    Optional<Supply> findByIdAndIsDeletedFalse(Long id);
+
+    List<Supply> findByNameContainingIgnoreCaseAndIsDeletedFalse(String name);
+}
